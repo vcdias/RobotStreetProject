@@ -1,0 +1,542 @@
+{
+ "roots": {
+  "A1MD": {
+   "classification": null,
+   "sector": null
+  },
+  "AAPL": {
+   "classification": null,
+   "sector": null
+  },
+  "ABCB": {
+   "classification": "Financeiro / Intermediários Financeiros / Bancos",
+   "sector": "Financeiro"
+  },
+  "ABEV": {
+   "classification": "Consumo não Cíclico / Bebidas / Cervejas e Refrigerantes",
+   "sector": "Consumo não Cíclico"
+  },
+  "ALOS": {
+   "classification": "Financeiro / Exploração de Imóveis / Exploração de Imóveis",
+   "sector": "Financeiro"
+  },
+  "ALPA": {
+   "classification": "Consumo Cíclico / Tecidos. Vestuário e Calçados / Calçados",
+   "sector": "Consumo Cíclico"
+  },
+  "ALUP": {
+   "classification": "Utilidade Pública / Energia Elétrica / Energia Elétrica",
+   "sector": "Utilidade Pública"
+  },
+  "AMZO": {
+   "classification": null,
+   "sector": null
+  },
+  "ANIM": {
+   "classification": "Consumo Cíclico / Diversos / Serviços Educacionais",
+   "sector": "Consumo Cíclico"
+  },
+  "ASAI": {
+   "classification": "Consumo não Cíclico / Comércio e Distribuição / Alimentos",
+   "sector": "Consumo não Cíclico"
+  },
+  "AURA": {
+   "classification": "Materiais Básicos / Mineração / Minerais Metálicos",
+   "sector": "Materiais Básicos"
+  },
+  "AURE": {
+   "classification": "Utilidade Pública / Energia Elétrica / Energia Elétrica",
+   "sector": "Utilidade Pública"
+  },
+  "AVGO": {
+   "classification": null,
+   "sector": null
+  },
+  "AXIA": {
+   "classification": "Utilidade Pública / Energia Elétrica / Energia Elétrica",
+   "sector": "Utilidade Pública"
+  },
+  "AZEV": {
+   "classification": "Bens Industriais / Construção e Engenharia / Construção Pesada",
+   "sector": "Bens Industriais"
+  },
+  "AZZA": {
+   "classification": "Consumo Cíclico / Comércio / Tecidos. Vestuário e Calçados",
+   "sector": "Consumo Cíclico"
+  },
+  "B3SA": {
+   "classification": "Financeiro / Serviços Financeiros Diversos / Serviços Financeiros Diversos",
+   "sector": "Financeiro"
+  },
+  "BABA": {
+   "classification": null,
+   "sector": null
+  },
+  "BBAS": {
+   "classification": "Financeiro / Intermediários Financeiros / Bancos",
+   "sector": "Financeiro"
+  },
+  "BBDC": {
+   "classification": "Financeiro / Intermediários Financeiros / Bancos",
+   "sector": "Financeiro"
+  },
+  "BBSE": {
+   "classification": "Financeiro / Previdência e Seguros / Seguradoras",
+   "sector": "Financeiro"
+  },
+  "BEEF": {
+   "classification": "Consumo não Cíclico / Alimentos Processados / Carnes e Derivados",
+   "sector": "Consumo não Cíclico"
+  },
+  "BIAU": {
+   "classification": "Não Classificados / Não Classificado / Não Classificados",
+   "sector": "Não Classificados"
+  },
+  "BMOB": {
+   "classification": "Tecnologia da Informação / Programas e Serviços / Programas e Serviços",
+   "sector": "Tecnologia da Informação"
+  },
+  "BPAC": {
+   "classification": "Financeiro / Intermediários Financeiros / Bancos",
+   "sector": "Financeiro"
+  },
+  "BRAP": {
+   "classification": "Materiais Básicos / Mineração / Minerais Metálicos",
+   "sector": "Materiais Básicos"
+  },
+  "BRAV": {
+   "classification": "Petróleo. Gás e Biocombustíveis / Petróleo. Gás e Biocombustíveis / Exploração. Refino e Distribuição",
+   "sector": "Petróleo. Gás e Biocombustíveis"
+  },
+  "BRSR": {
+   "classification": "Financeiro / Intermediários Financeiros / Bancos",
+   "sector": "Financeiro"
+  },
+  "CBAV": {
+   "classification": "Materiais Básicos / Mineração / Minerais Metálicos",
+   "sector": "Materiais Básicos"
+  },
+  "CEAB": {
+   "classification": "Consumo Cíclico / Comércio / Tecidos. Vestuário e Calçados",
+   "sector": "Consumo Cíclico"
+  },
+  "CMIG": {
+   "classification": "Utilidade Pública / Energia Elétrica / Energia Elétrica",
+   "sector": "Utilidade Pública"
+  },
+  "CMIN": {
+   "classification": "Materiais Básicos / Mineração / Minerais Metálicos",
+   "sector": "Materiais Básicos"
+  },
+  "CPFE": {
+   "classification": "Utilidade Pública / Energia Elétrica / Energia Elétrica",
+   "sector": "Utilidade Pública"
+  },
+  "CPLE": {
+   "classification": "Utilidade Pública / Energia Elétrica / Energia Elétrica",
+   "sector": "Utilidade Pública"
+  },
+  "CSAN": {
+   "classification": "Petróleo. Gás e Biocombustíveis / Petróleo. Gás e Biocombustíveis / Exploração. Refino e Distribuição",
+   "sector": "Petróleo. Gás e Biocombustíveis"
+  },
+  "CSMG": {
+   "classification": "Utilidade Pública / Água e Saneamento / Água e Saneamento",
+   "sector": "Utilidade Pública"
+  },
+  "CSNA": {
+   "classification": "Materiais Básicos / Siderurgia e Metalurgia / Siderurgia",
+   "sector": "Materiais Básicos"
+  },
+  "CURY": {
+   "classification": "Consumo Cíclico / Construção Civil / Incorporações",
+   "sector": "Consumo Cíclico"
+  },
+  "CXSE": {
+   "classification": "Financeiro / Previdência e Seguros / Seguradoras",
+   "sector": "Financeiro"
+  },
+  "CYRE": {
+   "classification": "Consumo Cíclico / Construção Civil / Incorporações",
+   "sector": "Consumo Cíclico"
+  },
+  "DIRR": {
+   "classification": "Consumo Cíclico / Construção Civil / Incorporações",
+   "sector": "Consumo Cíclico"
+  },
+  "ECOR": {
+   "classification": "Bens Industriais / Transporte / Exploração de Rodovias",
+   "sector": "Bens Industriais"
+  },
+  "EGIE": {
+   "classification": "Utilidade Pública / Energia Elétrica / Energia Elétrica",
+   "sector": "Utilidade Pública"
+  },
+  "EMBJ": {
+   "classification": "Bens Industriais / Material de Transporte / Material Aeronáutico e de Defesa",
+   "sector": "Bens Industriais"
+  },
+  "ENEV": {
+   "classification": "Utilidade Pública / Energia Elétrica / Energia Elétrica",
+   "sector": "Utilidade Pública"
+  },
+  "ENGI": {
+   "classification": "Utilidade Pública / Energia Elétrica / Energia Elétrica",
+   "sector": "Utilidade Pública"
+  },
+  "EQTL": {
+   "classification": "Utilidade Pública / Energia Elétrica / Energia Elétrica",
+   "sector": "Utilidade Pública"
+  },
+  "EZTC": {
+   "classification": "Consumo Cíclico / Construção Civil / Incorporações",
+   "sector": "Consumo Cíclico"
+  },
+  "FLRY": {
+   "classification": "Saúde / Serv.Méd.Hospit..Análises e Diagnósticos / Serv.Méd.Hospit..Análises e Diagnósticos",
+   "sector": "Saúde"
+  },
+  "GGBR": {
+   "classification": "Materiais Básicos / Siderurgia e Metalurgia / Siderurgia",
+   "sector": "Materiais Básicos"
+  },
+  "GGPS": {
+   "classification": "Bens Industriais / Serviços / Serviços Diversos",
+   "sector": "Bens Industriais"
+  },
+  "GMAT": {
+   "classification": "Consumo não Cíclico / Comércio e Distribuição / Alimentos",
+   "sector": "Consumo não Cíclico"
+  },
+  "GOAU": {
+   "classification": "Materiais Básicos / Siderurgia e Metalurgia / Siderurgia",
+   "sector": "Materiais Básicos"
+  },
+  "GOGL": {
+   "classification": null,
+   "sector": null
+  },
+  "HAPV": {
+   "classification": "Saúde / Serv.Méd.Hospit..Análises e Diagnósticos / Serv.Méd.Hospit..Análises e Diagnósticos",
+   "sector": "Saúde"
+  },
+  "HYPE": {
+   "classification": "Saúde / Comércio e Distribuição / Medicamentos e Outros Produtos",
+   "sector": "Saúde"
+  },
+  "IGTI": {
+   "classification": "Financeiro / Exploração de Imóveis / Exploração de Imóveis",
+   "sector": "Financeiro"
+  },
+  "INTB": {
+   "classification": "Tecnologia da Informação / Computadores e Equipamentos / Computadores e Equipamentos",
+   "sector": "Tecnologia da Informação"
+  },
+  "IRBR": {
+   "classification": "Financeiro / Previdência e Seguros / Resseguradoras",
+   "sector": "Financeiro"
+  },
+  "ISAE": {
+   "classification": "Utilidade Pública / Energia Elétrica / Energia Elétrica",
+   "sector": "Utilidade Pública"
+  },
+  "ITLC": {
+   "classification": null,
+   "sector": null
+  },
+  "ITSA": {
+   "classification": "Financeiro / Holdings Diversificadas / Holdings Diversificadas",
+   "sector": "Financeiro"
+  },
+  "ITUB": {
+   "classification": "Financeiro / Intermediários Financeiros / Bancos",
+   "sector": "Financeiro"
+  },
+  "JBSS": {
+   "classification": "Consumo não Cíclico / Alimentos Processados / Carnes e Derivados",
+   "sector": "Consumo não Cíclico"
+  },
+  "JHSF": {
+   "classification": "Consumo Cíclico / Construção Civil / Incorporações",
+   "sector": "Consumo Cíclico"
+  },
+  "KLBN": {
+   "classification": "Materiais Básicos / Madeira e Papel / Papel e Celulose",
+   "sector": "Materiais Básicos"
+  },
+  "LEVE": {
+   "classification": "Consumo Cíclico / Automóveis e Motocicletas / Automóveis e Motocicletas",
+   "sector": "Consumo Cíclico"
+  },
+  "LOGG": {
+   "classification": "Financeiro / Exploração de Imóveis / Exploração de Imóveis",
+   "sector": "Financeiro"
+  },
+  "LREN": {
+   "classification": "Consumo Cíclico / Comércio / Tecidos. Vestuário e Calçados",
+   "sector": "Consumo Cíclico"
+  },
+  "LWSA": {
+   "classification": "Tecnologia da Informação / Programas e Serviços / Programas e Serviços",
+   "sector": "Tecnologia da Informação"
+  },
+  "M1TA": {
+   "classification": null,
+   "sector": null
+  },
+  "M2RV": {
+   "classification": null,
+   "sector": null
+  },
+  "M2ST": {
+   "classification": null,
+   "sector": null
+  },
+  "MBRF": {
+   "classification": "Consumo não Cíclico / Alimentos Processados / Carnes e Derivados",
+   "sector": "Consumo não Cíclico"
+  },
+  "MDIA": {
+   "classification": "Consumo não Cíclico / Alimentos Processados / Alimentos Diversos",
+   "sector": "Consumo não Cíclico"
+  },
+  "MDNE": {
+   "classification": "Consumo Cíclico / Construção Civil / Incorporações",
+   "sector": "Consumo Cíclico"
+  },
+  "MELI": {
+   "classification": null,
+   "sector": null
+  },
+  "MGLU": {
+   "classification": "Consumo Cíclico / Comércio / Eletrodomésticos",
+   "sector": "Consumo Cíclico"
+  },
+  "MILS": {
+   "classification": "Bens Industriais / Construção e Engenharia / Serviços Diversos",
+   "sector": "Bens Industriais"
+  },
+  "MOTV": {
+   "classification": "Bens Industriais / Transporte / Exploração de Rodovias",
+   "sector": "Bens Industriais"
+  },
+  "MOVI": {
+   "classification": "Consumo Cíclico / Diversos / Aluguel de carros",
+   "sector": "Consumo Cíclico"
+  },
+  "MRVE": {
+   "classification": "Consumo Cíclico / Construção Civil / Incorporações",
+   "sector": "Consumo Cíclico"
+  },
+  "MSFT": {
+   "classification": null,
+   "sector": null
+  },
+  "MULT": {
+   "classification": "Financeiro / Exploração de Imóveis / Exploração de Imóveis",
+   "sector": "Financeiro"
+  },
+  "MUTC": {
+   "classification": null,
+   "sector": null
+  },
+  "NATU": {
+   "classification": "Consumo não Cíclico / Produtos de Uso Pessoal e de Limpeza / Produtos de Uso Pessoal",
+   "sector": "Consumo não Cíclico"
+  },
+  "NVDC": {
+   "classification": null,
+   "sector": null
+  },
+  "OPCT": {
+   "classification": "Petróleo. Gás e Biocombustíveis / Petróleo. Gás e Biocombustíveis / Equipamentos e Serviços",
+   "sector": "Petróleo. Gás e Biocombustíveis"
+  },
+  "ORCL": {
+   "classification": null,
+   "sector": null
+  },
+  "ORVR": {
+   "classification": "Utilidade Pública / Água e Saneamento / Água e Saneamento",
+   "sector": "Utilidade Pública"
+  },
+  "P2LT": {
+   "classification": null,
+   "sector": null
+  },
+  "PCAR": {
+   "classification": "Consumo não Cíclico / Comércio e Distribuição / Alimentos",
+   "sector": "Consumo não Cíclico"
+  },
+  "PETR": {
+   "classification": "Petróleo. Gás e Biocombustíveis / Petróleo. Gás e Biocombustíveis / Exploração. Refino e Distribuição",
+   "sector": "Petróleo. Gás e Biocombustíveis"
+  },
+  "PGMN": {
+   "classification": "Saúde / Comércio e Distribuição / Medicamentos e Outros Produtos",
+   "sector": "Saúde"
+  },
+  "PLPL": {
+   "classification": "Consumo Cíclico / Construção Civil / Incorporações",
+   "sector": "Consumo Cíclico"
+  },
+  "POMO": {
+   "classification": "Bens Industriais / Material de Transporte / Material Rodoviário",
+   "sector": "Bens Industriais"
+  },
+  "PRIO": {
+   "classification": "Petróleo. Gás e Biocombustíveis / Petróleo. Gás e Biocombustíveis / Exploração. Refino e Distribuição",
+   "sector": "Petróleo. Gás e Biocombustíveis"
+  },
+  "PSSA": {
+   "classification": "Financeiro / Previdência e Seguros / Seguradoras",
+   "sector": "Financeiro"
+  },
+  "RADL": {
+   "classification": "Saúde / Comércio e Distribuição / Medicamentos e Outros Produtos",
+   "sector": "Saúde"
+  },
+  "RAIL": {
+   "classification": "Bens Industriais / Transporte / Transporte Ferroviário",
+   "sector": "Bens Industriais"
+  },
+  "RDOR": {
+   "classification": "Saúde / Serv.Méd.Hospit..Análises e Diagnósticos / Serv.Méd.Hospit..Análises e Diagnósticos",
+   "sector": "Saúde"
+  },
+  "RECV": {
+   "classification": "Petróleo. Gás e Biocombustíveis / Petróleo. Gás e Biocombustíveis / Exploração. Refino e Distribuição",
+   "sector": "Petróleo. Gás e Biocombustíveis"
+  },
+  "RENT": {
+   "classification": "Consumo Cíclico / Diversos / Aluguel de carros",
+   "sector": "Consumo Cíclico"
+  },
+  "ROXO": {
+   "classification": null,
+   "sector": null
+  },
+  "SANB": {
+   "classification": "Financeiro / Intermediários Financeiros / Bancos",
+   "sector": "Financeiro"
+  },
+  "SAPR": {
+   "classification": "Utilidade Pública / Água e Saneamento / Água e Saneamento",
+   "sector": "Utilidade Pública"
+  },
+  "SBFG": {
+   "classification": "Consumo Cíclico / Comércio / Produtos Diversos",
+   "sector": "Consumo Cíclico"
+  },
+  "SBSP": {
+   "classification": "Utilidade Pública / Água e Saneamento / Água e Saneamento",
+   "sector": "Utilidade Pública"
+  },
+  "SIMH": {
+   "classification": "Financeiro / Holdings Diversificadas / Holdings Diversificadas",
+   "sector": "Financeiro"
+  },
+  "SLCE": {
+   "classification": "Consumo não Cíclico / Agropecuária / Agricultura",
+   "sector": "Consumo não Cíclico"
+  },
+  "SMFT": {
+   "classification": "Consumo Cíclico / Viagens e Lazer / Atividades Esportivas",
+   "sector": "Consumo Cíclico"
+  },
+  "SMTO": {
+   "classification": "Consumo não Cíclico / Alimentos Processados / Açucar e Alcool",
+   "sector": "Consumo não Cíclico"
+  },
+  "SUZB": {
+   "classification": "Materiais Básicos / Madeira e Papel / Papel e Celulose",
+   "sector": "Materiais Básicos"
+  },
+  "TAEE": {
+   "classification": "Utilidade Pública / Energia Elétrica / Energia Elétrica",
+   "sector": "Utilidade Pública"
+  },
+  "TEND": {
+   "classification": "Consumo Cíclico / Construção Civil / Incorporações",
+   "sector": "Consumo Cíclico"
+  },
+  "TIMS": {
+   "classification": "Comunicações / Telecomunicações / Telecomunicações",
+   "sector": "Comunicações"
+  },
+  "TOTS": {
+   "classification": "Tecnologia da Informação / Programas e Serviços / Programas e Serviços",
+   "sector": "Tecnologia da Informação"
+  },
+  "TSLA": {
+   "classification": null,
+   "sector": null
+  },
+  "TSMC": {
+   "classification": null,
+   "sector": null
+  },
+  "TTEN": {
+   "classification": "Consumo não Cíclico / Agropecuária / Agricultura",
+   "sector": "Consumo não Cíclico"
+  },
+  "TUPY": {
+   "classification": "Bens Industriais / Material de Transporte / Material Rodoviário",
+   "sector": "Bens Industriais"
+  },
+  "UGPA": {
+   "classification": "Petróleo. Gás e Biocombustíveis / Petróleo. Gás e Biocombustíveis / Exploração. Refino e Distribuição",
+   "sector": "Petróleo. Gás e Biocombustíveis"
+  },
+  "UNIP": {
+   "classification": "Materiais Básicos / Químicos / Químicos Diversos",
+   "sector": "Materiais Básicos"
+  },
+  "USIM": {
+   "classification": "Materiais Básicos / Siderurgia e Metalurgia / Siderurgia",
+   "sector": "Materiais Básicos"
+  },
+  "VALE": {
+   "classification": "Materiais Básicos / Mineração / Minerais Metálicos",
+   "sector": "Materiais Básicos"
+  },
+  "VAMO": {
+   "classification": "Consumo Cíclico / Diversos / Aluguel de carros",
+   "sector": "Consumo Cíclico"
+  },
+  "VBBR": {
+   "classification": "Petróleo. Gás e Biocombustíveis / Petróleo. Gás e Biocombustíveis / Distribuição de Combustíveis",
+   "sector": "Petróleo. Gás e Biocombustíveis"
+  },
+  "VIVA": {
+   "classification": "Consumo Cíclico / Tecidos. Vestuário e Calçados / Acessórios",
+   "sector": "Consumo Cíclico"
+  },
+  "VIVT": {
+   "classification": "Comunicações / Telecomunicações / Telecomunicações",
+   "sector": "Comunicações"
+  },
+  "VTRU": {
+   "classification": "Consumo Cíclico / Diversos / Serviços Educacionais",
+   "sector": "Consumo Cíclico"
+  },
+  "VULC": {
+   "classification": "Consumo Cíclico / Tecidos. Vestuário e Calçados / Calçados",
+   "sector": "Consumo Cíclico"
+  },
+  "WEGE": {
+   "classification": "Bens Industriais / Máquinas e Equipamentos / Motores . Compressores e Outros",
+   "sector": "Bens Industriais"
+  },
+  "XPBR": {
+   "classification": "Não Classificados / Não Classificado / Não Classificados",
+   "sector": "Não Classificados"
+  },
+  "YDUQ": {
+   "classification": "Consumo Cíclico / Diversos / Serviços Educacionais",
+   "sector": "Consumo Cíclico"
+  }
+ },
+ "source": "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/",
+ "updated": "2026-12-04"
+}

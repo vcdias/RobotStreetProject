@@ -1,0 +1,4 @@
+# Fundamental Front v2 (desk/fundamental). Além de requirements.txt do v1.2:
+# pypdf é Python puro (sem DLL), então passa pelo Smart App Control.
+-r requirements.txt
+pypdf>=6.0

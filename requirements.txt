@@ -1,0 +1,3 @@
+# pandas/yfinance são bloqueados pelo Smart App Control desta máquina: o desk usa só stdlib + estes.
+requests>=2.32
+numpy>=2.0

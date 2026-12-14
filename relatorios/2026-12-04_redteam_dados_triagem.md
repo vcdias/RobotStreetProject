@@ -1,0 +1,57 @@
+# Triagem do red team da Carren: dados, valuation e screens do v2
+
+2026-12-04 · Wharlie Bunger (Claude) · sobre `brainstorm/02l_gemini_redteam_fundamental_dados.md`
+
+## Resumo
+- **A Carren achou 11 problemas, 6 de severidade alta.** Conferi cada um no código e nos dados antes de mexer.
+- **Corrigi 9 dos 11 achados, por inteiro ou em parte.** O que ficou aberto é da fonte de dados ou depende das base rates históricas, e está listado abaixo com o motivo.
+- **Rejeitei 6 propostas pontuais**, com motivo e número. Em dois casos ela leu um defeito de dado como regra fraca (FIX, DINO).
+- **A conferência também achou 7 defeitos que ela não tinha como ver** sem rodar código: a SEC não tem filings inteiros, tags de lucro e de dívida que faltavam, D&A ausente, erros de marcação dos próprios filers e lucro de evento único no topo do Pool C.
+- **Decidido por você:** teto de 35% por setor em cada pool (decisão 12), e pacote, base rates e `MEC-FUND` sobre os 50 maiores scores de cada pool (decisão 13).
+- Testes: 27 de 27 passam. Conferência soma dos trimestres × anual no spike: 456/459, as mesmas 3 divergências de antes.
+
+## O que mudou nos pools
+| | B3 antes | B3 depois | EUA antes | EUA depois |
+|---|---|---|---|---|
+| Emissores com score W | 90 | 89 | 1.270 | 1.078 |
+| Emissores com score C | 76 | 78 | 1.003 | 1.002 |
+| Pool W | 18 | 18 (sai VIVA3, entra EMBJ3) | 254 | 216 |
+| Pool C | 16 | 16 (saem MDNE3, VIVA3, PLPL3, TEND3, VULC3; entram MILS3, TIMS3, BMOB3, PRIO3, WEGE3) | 201 | 201 |
+| Maior setor no Pool C | Consumo Cíclico 62% | Consumo Cíclico 31% (com o teto) | Consumer Discr. 34% | Consumer Discr. 35% |
+
+Nos EUA o Pool W encolheu de 254 para 216 porque 215 empresas com ROIC negativo deixaram de pontuar, e o quintil é calculado sobre quem pontua. Nomes grandes que estavam no corte (HD, MA, WMT, AMAT, UNP, ORCL, com score perto de 0,66 para um corte de 0,67) ficaram logo abaixo. ABNB, BKNG, VEEV e VRSN entraram. No Pool C, os três casos da Carren caíram: IRWD do 1º para o 131º, ANAB para o 25º, e OSCR saiu do universo. 15 emissores saíram como financeiras ou REITs.
+
+## Achados da Carren, um por um
+| # | Achado | Veredito | O que mudou |
+|---|---|---|---|
+| 1 | Ações e valor de mercado não são point-in-time | **Em parte corrigido** | A harmonização ×1000 e a âncora na B3 só olham o que foi publicado até a data, e a âncora desfaz os desdobramentos entre a observação e hoje (SBSP3). Se a escala diverge da B3, o valor de mercado fica vazio. Contagem de ações com mais de 200 dias não serve. A tolerância contra a Nasdaq caiu de 3× para 1,5×. **Aberto:** a proposta de trocar a Nasdaq pela média diluída não funciona (MNST traz média diluída de 2010, PANW de 2012, V nenhuma); a multiclasse americana (V, BRK.B, UHAL.B) precisa de solução própria nas base rates. |
+| 2 | Concentração setorial e setores errados da Nasdaq | **Corrigido em parte; decisão sua** | Financeiras e REITs americanos também saem pelo SIC da SEC (6000–6799): BRK.B, UNH, ELV, CI, CNC, MOH, HUM, OSCR, ALHC, MSTR, TRUP, PRCH. REIT de hotel tem SIC de hotel (7011) e sai pelas tags de REIT: PK, SHO, XHR. Royalties e patentes (SIC 6792, 6794, 6795: TPL, LB, DLB, IDCC, RGLD) são empresas operacionais e ficam. **Para decidir:** teto setorial na formação do pool (ver abaixo). **Aberto:** o teto de 30% por setor do book usa o setor da Nasdaq, que erra (PM, MO e MMM em Health Care; FN e CIEN em Utilities). |
+| 3 | Componente ausente sobe o score; DL/EBITDA com caixa líquido; ROIC negativo no W | **Corrigido** | Componente ausente vale a mediana (0,5), não some: IRWD caiu do 1º para o 131º do Pool C. Caixa líquido conta como alavancagem 0. ROIC do W precisa ser positivo (KYMR, −52%, saiu). **Rejeitado:** calcular os percentis do C só entre os elegíveis do C. A decisão 11 é percentil no mercado inteiro, e o filtro já tira quem não serve. |
+| 4 | SMTO3 e TIMS3 sem lucro; utilities e grandes americanas sem score | **Corrigido, menos a lacuna da SEC** | SMTO3: a DFP do ano corrente não era lida (exercício em março). TIMS3: a TIM entregou a DFP 2025 consolidada toda zerada; agora vale a individual quando a consolidada vem zerada. "Sem lucro" virou `sem_lucro_ttm`, não `prejuizo`. BKNG e VTRS: tag de lucro que faltava. URI, DOW, EIX: a SEC perdeu o 10-Q do 2T e o trimestre agora sai do acumulado. **Aberto:** no `companyfacts` da SEC, as 15 utilities (DUK, NEE, SO…) não têm o 2T nem o 3T, e CLX e CAH perderam documentos do exercício, sem erro nenhum. Precisa de outra fonte da própria SEC (Financial Statement Data Sets), que também resolve o histórico. FDX trocou de exercício e fica sem TTM até fechar 4 trimestres no calendário novo. |
+| 5 | ROIC: dívida de curto prazo, piso de 5%, sinal do IR | **Corrigido** | A dívida de curto prazo volta ao capital empregado. Capital irrisório com EBIT positivo (ABNB, BKNG, VEEV) conta como o maior ROIC do mercado, com o aviso mantido. Crédito fiscal deixou de virar despesa (o `abs()` saiu; o sinal depende da fonte). |
+| 6 | Sobreposição W/C | **Decisão sua, recomendo manter** | Simulei a proposta dela (50% valor, 25% ROIC, 25% alavancagem): na B3 a sobreposição só cai de 8 para 7 nomes. Tirar o ROIC do C derruba para 3, mas o C vira só "barato", com mais risco de value trap. A sobreposição não distorce a medida de skill (cada trader é comparado com a base rate do próprio pool); só reduz a diversificação do book. |
+| 7 | Holdings e minoritários (GOAU4, PAGP) | **Corrigido** | Quando os minoritários passam de 20% do lucro, o earnings yield usa o lucro do controlador e o FCF entra na proporção dele (aviso `minoritarios_relevantes`). GOAU4: EY de 19,3% para 6,8%, FCF yield de 27,6% para 9,7%, perto da GGBR4 com o desconto de holding. A conta 3.11.01 da CVM vem zerada ou incoerente em vários trimestres (MOVI3, TAEE11, INTB3), então só vale se bater trimestre a trimestre com o consolidado. |
+| 8 | Derivação de trimestres, prioridade de tags, capex | **Corrigido** | Trimestre sai do par de acumulados mais próximo, não só do vizinho. Para o mesmo período vale o documento mais recente, e a tag preferida só desempata dentro do mesmo documento. Capex de petróleo e gás (EOG, COP, FANG) somado por documento. **Aberto:** VLO e TPL usam tags próprias de capex. |
+| 9 | Avisos que pontuam sem proteção; units; preço velho | **Em parte** | Preço americano parado há mais de 10 dias não gera valor de mercado. Ações com data posterior ao preço desfazem o split. `capital_empregado_irrisorio` dispara revisão do kill criterion de ROIC. **Rejeitado:** invalidar o score por `acoes_salto_sem_evento` (o salto afeta só a variação de ações; o valor de mercado americano é conferido contra a Nasdaq, e o da B3 usa a contagem do trimestre) e por `ebit_aprox_lair` (LAIR sem juros subestima o EBIT, o erro é conservador e tiraria LLY, TJX e CVX do universo). **Aberto, baixo:** units da B3 dependem do preço da ON e da PN. |
+| 10 | Estabilidade de margem, desempate, tamanho dos pools americanos | **Mantido; decisão sua no tamanho** | O desvio absoluto da margem é a medida usual de estabilidade, e o coeficiente de variação favoreceria margem alta por construção. O desempate alfabético só decide empates exatos no corte. O recorte dos pools americanos no pacote é decisão sua (ver abaixo). |
+| 11 | Value trap permissivo, lookahead de 1 dia, testes | **Em parte** | IPO sem 5 TTMs para checar não passa mais no C (`sem_historico`). **Rejeitado:** a regra extra de receita a/a < −15%. Os dois exemplos dela eram erro de marcação do filer, e corrigidos viram crescimento: FIX de −37% para +51%, DINO de −29% para +29%. Lookahead de 1 dia: as base rates entram na abertura seguinte, então não há. Testes: 7 novos, um por correção. |
+
+## O que a conferência achou além do red team
+1. **A SEC perde filings inteiros.** O `companyfacts` não tem o 10-Q do 2T da URI, nem o 2T e o 3T da Duke, nem o 10-K da Clorox. Não dá erro: a empresa só parece atrasada. Quando falta um 10-Q só, o trimestre sai das contas. Quando faltam dois, fica `dados_velhos`.
+2. **Filers marcam períodos errado.** FIX pôs o 1T25 com datas do ano inteiro num 10-Q; DINO pôs o ano de 2024 com datas do 4T num 10-K. Agora 10-Q com período de um ano é descartado, "trimestre" igual ao ano do mesmo fim é descartado, e receita trimestral negativa vira lacuna.
+3. **D&A ausente no trimestre** (CSCO, AMD, MAR) deixava o EBITDA vazio. Agora usa a D&A do último exercício, com o aviso `ebitda_da_anual`, que manda o kill criterion de DL/EBITDA para revisão.
+4. **Dívida parcial vencia a completa.** A MAR publica uma tag `LongTermDebt` de US$ 23 mi, e a dívida dela é de bilhões. Agora vale a maior composição do mesmo balanço. Entraram as tags de notas (ORCL).
+5. **Empresa sem dívida não publica tag de dívida** (LULU). Se nenhum balanço de 2 anos tem tag com cara de dívida e a despesa de juros fica abaixo de 0,5% da receita, a dívida é zero, com aviso `divida_zero_presumida`.
+6. **Lucro só em tag alternativa** (BKNG, VTRS): `NetIncomeLossAvailableToCommonStockholdersBasic`.
+7. **Lucro de evento único.** Com o ruído limpo, a NRIX (biotech) virou a 1ª do Pool C: US$ 673 mi de receita num trimestre, contra US$ 6 a 44 mi nos outros, provavelmente um pagamento de licença. Agora, quando um trimestre tem mais da metade da receita TTM, a empresa sai do Pool C (`receita_concentrada`). Pega 11 nomes: 10 biotechs e a PLXS, cujos 10-Q trazem a receita na escala errada (1 em vez de ~1.000 milhões).
+
+## Decisões (as duas tomadas em 2026-12-04)
+1. **Teto setorial na formação do pool (proposta da Carren: 35%). Aprovado por você em 2026-12-04 (decisão 12) e já aplicado nos CSVs.** Mantém o ranking no mercado inteiro (decisão 11). Só pula, na hora de montar o pool, o nome que estouraria o teto do seu setor, e pega o próximo do ranking. Na B3, o Pool C cai de 50% para 31% em Consumo Cíclico: saem PLPL3, TEND3 e VULC3, entram BMOB3, PRIO3 e WEGE3. O Pool W não muda. Nos EUA o teto quase não muda nada: 1 troca em cada pool, porque o maior setor já está em 35%. **Recomendo aplicar:** é a menor mudança que tira a aposta implícita em juros do Pool C, e as base rates passam a medir o screen, não o setor.
+2. **Recorte dos pools americanos no pacote. Aprovado por você em 2026-12-04 (decisão 13): os 50 maiores, nas colunas `pacote_w` e `pacote_c`. Nos EUA, os dois recortes dividem só 8 nomes (contra 79 nos pools inteiros).** Os pools americanos têm 216 (W) e 201 (C) nomes, grandes demais para leitura. A base rate precisa ser calculada sobre o mesmo conjunto que o trader vê. **Recomendo:** o pacote mostra os 50 maiores scores de cada pool, e a base rate é calculada sobre os mesmos 50.
+
+## Pré-requisitos das base rates de 12 meses
+> **Atualização (2026-12-04):** universo histórico, aliases da B3, CIKs antecessores e SEC Financial Statement Data Sets feitos. Ver [2026-12-04_prerequisitos_base_rates.md](2026-12-04_prerequisitos_base_rates.md). Multiclasse americana e setor por SIC seguem abertos.
+- Universo histórico mês a mês com deslistadas, e tabela de tickers renomeados (ELET→AXIA, EMBR→EMBJ) e CIKs antecessores (XOM).
+- SEC Financial Statement Data Sets como fonte histórica: tem os filings que o `companyfacts` perde e cobre empresas deslistadas.
+- Valor de mercado point-in-time para multiclasse americana, sem a Nasdaq do dia.
+- Setor por SIC nos EUA, para o teto de 30% do book não depender da classificação da Nasdaq.

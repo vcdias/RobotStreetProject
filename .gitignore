@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+*.gdoc
+*.sqlite
+ensaio/
+ledger/*.lock
+# Gerados a cada rotina diária (desde 2026-12-08)
+PAINEL.md
+reports/pontuacao_v12.md
